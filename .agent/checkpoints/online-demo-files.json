@@ -1,0 +1,47 @@
+{
+  "base_commit": "80d061262910e57936bfb29cefec4b250c9e74f5",
+  "site_id": "appgprj_6b12d1360cbc81919582d5cc551d930e",
+  "status": "unpublished_unvalidated",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "497a9cf9ebe4f7530c6ac3d6bee95df8044476e0dca6c83ddc05726e7e85347c"
+    },
+    {
+      "path": ".openai/hosting.json",
+      "sha256": "b7d42eb97420877ae60c0b7170c012fb59e0e873430d30f7ca8171b16463f814"
+    },
+    {
+      "path": "package.json",
+      "sha256": "bd6376e18b9b6e2d8d04ee05c08f74642889f7dad44e13a7eac82e7f83e6ba92"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "a6c75c3d864dc0157de0c0dcfe44fcfcc9f42280bb6289d26ea87fcfe82686e3"
+    },
+    {
+      "path": "worker/router.js",
+      "sha256": "b9dd97deca78b80ee9447f28ef7d075cae4ac679dc36718a33f92a29c8dcc6a2"
+    },
+    {
+      "path": "worker/database.js",
+      "sha256": "b34eb80993c5d4bf0cd26ecbbb7b5e286e6e38ded58190d6cd06185bb7d08b90"
+    },
+    {
+      "path": "worker/index.js",
+      "sha256": "d05f90d43c7ad71ad05e7b3988ab70fcd7ae2ddf5f5c1de9778154c382b5fb25"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "sha256": "14a61ab7f6cc54d06db14022fb83c9bf11630f56186829629976dc98d840e91a"
+    },
+    {
+      "path": "scripts/dev.mjs",
+      "sha256": "8f21e18b954fa30ddac8c5a165a4ac4bda078677457d9293ac2982853bb54222"
+    },
+    {
+      "path": "drizzle/0000_demo_state.sql",
+      "sha256": "96382248042395290e0fc970c8693bebb70080173adcef3b05a4cc5fe0b805cd"
+    }
+  ]
+}

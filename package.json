@@ -11,6 +11,8 @@
     "build": "vite build",
     "start": "node --env-file-if-exists=.env server/index.js --production",
     "preview:start": "node --env-file-if-exists=.env scripts/start-preview.js",
+    "agent:doctor": "node .agent/scripts/doctor.mjs",
+    "agent:accept": "node --test .agent/acceptance/PILOT-001.test.mjs",
     "test": "node --test tests/api.test.js",
     "test:e2e": "playwright test",
     "db:migrate": "node --env-file-if-exists=.env server/migrate.js",

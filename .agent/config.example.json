@@ -1,0 +1,26 @@
+{
+  "device_alias": "home-or-company",
+  "execution_environment": "local",
+  "orca": {
+    "product_url": "",
+    "version": "",
+    "executable": ""
+  },
+  "trae": {
+    "product_url": "",
+    "version": "",
+    "executable": ""
+  },
+  "deepseek_harness": {
+    "product_url": "",
+    "version": "",
+    "executable": ""
+  },
+  "dispatch": {
+    "verified": false,
+    "method": null,
+    "official_reference": null,
+    "credential_environment_variable": null
+  },
+  "browser_executable": ""
+}

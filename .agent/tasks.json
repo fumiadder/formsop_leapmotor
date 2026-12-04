@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "PILOT-001",
+      "title": "流转通知使用中文业务文案",
+      "status": "blocked_on_real_trae_connection",
+      "controller": "Codex",
+      "planned_developer": "TRAE",
+      "scheduler": "Orca preferred; integration unverified",
+      "baseline_commit": "80d0612",
+      "execution_agent": null,
+      "execution_device": null,
+      "execution_session": null,
+      "candidate_commit": null,
+      "execution_result": "not_dispatched",
+      "acceptance_status": "not_accepted",
+      "rework_count": 0,
+      "max_automatic_rework": 3,
+      "task_file": ".agent/tasks/PILOT-001.md",
+      "acceptance_command": "npm run agent:accept",
+      "blockers": [
+        "Cloud executor has no verified Orca or TRAE entrypoint",
+        "Exact Orca product and versions not supplied"
+      ]
+    }
+  ]
+}

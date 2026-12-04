@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task_id": "TASK-ID",
+  "phase": "execution_or_acceptance",
+  "execution_agent": null,
+  "execution_device_alias": null,
+  "execution_environment": null,
+  "scheduler": null,
+  "dispatch_method": null,
+  "actual_session_reference": null,
+  "code_commit": null,
+  "working_tree_dirty": null,
+  "started_at": null,
+  "finished_at": null,
+  "commands": [],
+  "exit_codes": [],
+  "result": "not_run",
+  "acceptance_status": "not_accepted",
+  "evidence_paths": [],
+  "rework_attempt": 0,
+  "limitations": []
+}

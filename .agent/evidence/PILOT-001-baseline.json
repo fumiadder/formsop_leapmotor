@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task_id": "PILOT-001",
+  "phase": "preparation_and_failure_baseline",
+  "execution_agent": "Codex",
+  "execution_device_alias": "codex-cloud",
+  "execution_environment": "cloud",
+  "scheduler": null,
+  "actual_trae_session": null,
+  "code_commit": "80d061262910e57936bfb29cefec4b250c9e74f5",
+  "working_tree_dirty": true,
+  "acceptance_test_sha256": "beefd1da11db8450c61283dd7accbd7287ffdbbed9114d434e698cd6f0906b1f",
+  "baseline": {
+    "command": "npm run agent:accept -- --test-reporter=tap",
+    "exit_code": 1,
+    "tests": 4,
+    "passed": 0,
+    "failed": 4,
+    "expected_failure": true,
+    "observed_business_values": [
+      "submit",
+      "approve",
+      "submit",
+      "pending_leader"
+    ]
+  },
+  "regression": {
+    "command": "npm test",
+    "exit_code": 0,
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "started_at": "2026-12-04T23:24:34.858041+00:00",
+    "finished_at": "2026-12-04T23:24:35.874176+00:00"
+  },
+  "tool_discovery": {
+    "git": true,
+    "orca": false,
+    "trae": false,
+    "deepseek_harness": false
+  },
+  "checkpoint_restore": "passed_in_temporary_directory",
+  "execution_result": "TRAE not dispatched; Codex preparation only",
+  "acceptance_status": "not_accepted",
+  "rework_attempt": 0,
+  "limitations": [
+    "No actual Orca or TRAE execution has occurred",
+    "Home and company device recovery unverified",
+    "Full PRD text unavailable",
+    "Online Site is registered but not deployed"
+  ]
+}

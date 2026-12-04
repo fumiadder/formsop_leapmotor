@@ -6,3 +6,4 @@ backups/
 test-results/
 playwright-report/
 *.log
+.agent/local/
