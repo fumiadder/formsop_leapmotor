@@ -1,0 +1,14 @@
+services:
+  collaboration:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DEMO_MODE: "true"
+      DATABASE_PATH: /app/data/development.sqlite
+      COOKIE_SECURE: "false"
+    volumes:
+      - collaboration-data:/app/data
+    restart: unless-stopped
+volumes:
+  collaboration-data:
