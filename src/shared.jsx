@@ -1,4 +1,10 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ArrowLeft,
   Check,
@@ -165,9 +171,35 @@ export function Timeline({ events = [] }) {
   );
 }
 export function Modal({ title, onClose, children, wide = false }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
+    const previousFocus = document.activeElement;
+    const focusable = () =>
+      Array.from(
+        dialogRef.current?.querySelectorAll(
+          'button:not(:disabled), a[href], input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]',
+        ) || [],
+      ).filter((element) => element.getClientRects().length > 0);
+    focusable()[0]?.focus();
     const listener = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") closeRef.current();
+      if (e.key !== "Tab") return;
+      const elements = focusable();
+      const first = elements[0],
+        last = elements.at(-1);
+      if (!first) {
+        e.preventDefault();
+        return;
+      }
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", listener);
     const prior = document.body.style.overflow;
@@ -175,11 +207,13 @@ export function Modal({ title, onClose, children, wide = false }) {
     return () => {
       window.removeEventListener("keydown", listener);
       document.body.style.overflow = prior;
+      if (previousFocus?.isConnected) previousFocus.focus();
     };
   }, []);
   return (
     <div className="overlay" onClick={onClose}>
       <section
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={title}

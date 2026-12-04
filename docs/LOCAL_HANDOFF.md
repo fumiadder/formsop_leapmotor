@@ -53,3 +53,12 @@ docker compose up --build -d
 ## 6. Cloud 预览
 
 当前应用启动在 3000 端口。Codex Cloud 中若没有 HTTP Preview，可在环境编辑器添加 3000 并应用到当前 chat，或通过 Codex 桌面应用建立私有 SSH 预览。不要把 Cloud localhost 当成可分享链接。
+
+### 持续运行预览
+
+```bash
+npm run build
+npm run preview:start
+```
+
+启动命令会先检查现有 V1.1 服务，存在时复用；否则以独立进程启动并在健康检查通过后返回。PID 位于 `data/preview.pid`，日志位于 `data/preview.log`。进程仍依赖当前 Cloud 环境在线，不等同于永久托管。当前环境仅配置 SSH 门户，已通过 Codex 私有端口转发提供仅当前电脑可用的访问链接。跨设备 HTTPS 链接需要在环境的 HTTP Previews 中配置 3000 端口。

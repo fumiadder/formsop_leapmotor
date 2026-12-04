@@ -144,7 +144,7 @@ test("mobile H5 navigation and form have no horizontal overflow", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await login(page);
   await page.screenshot({
-    path: "docs/screenshots/mobile-dashboard.png",
+    path: test.info().outputPath("mobile-dashboard.png"),
     fullPage: true,
   });
   expect(
@@ -170,7 +170,7 @@ test("capture desktop workspace and open modules without runtime errors", async 
   await page.setViewportSize({ width: 1440, height: 1080 });
   await login(page);
   await page.screenshot({
-    path: "docs/screenshots/dashboard.png",
+    path: test.info().outputPath("dashboard.png"),
     fullPage: true,
   });
   for (const route of ["requests", "sops", "forms", "tasks", "integrations"]) {

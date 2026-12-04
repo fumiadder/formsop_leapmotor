@@ -236,6 +236,7 @@ function Designer({ template, onClose }) {
     [busy, work] = useWork(),
     [selected, setSelected] = useState(0),
     [tab, setTab] = useState("设计"),
+    [previewData, setPreviewData] = useState({}),
     fileRef = useRef();
   const f = form.fields[selected];
   const updateField = (key, value) =>
@@ -507,7 +508,14 @@ function Designer({ template, onClose }) {
       ) : (
         <div className="table-canvas">
           <h3>{form.title || "表单预览"}</h3>
-          <FormGrid fields={form.fields} data={{}} preview />
+          <FormGrid
+            fields={form.fields}
+            data={previewData}
+            preview
+            onChange={(key, value) =>
+              setPreviewData((current) => ({ ...current, [key]: value }))
+            }
+          />
         </div>
       )}
       <div className="form-actions">
